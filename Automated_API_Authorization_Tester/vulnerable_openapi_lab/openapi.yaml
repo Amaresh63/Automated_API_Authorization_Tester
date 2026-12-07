@@ -1,0 +1,40 @@
+openapi: 3.0.3
+info:
+  title: Vulnerable Authorization Training API
+  version: 1.0.0
+servers:
+  - url: http://127.0.0.1:8000
+paths:
+  /health:
+    get:
+      summary: Lab health check
+      responses: {"200": {description: OK}}
+  /api/public:
+    get:
+      summary: Public information
+      responses: {"200": {description: OK}}
+  /api/profile/{student_id}:
+    get:
+      summary: Read student profile
+      security: [{bearerAuth: []}]
+      parameters:
+        - name: student_id
+          in: path
+          required: true
+          schema: {type: string}
+      responses: {"200": {description: Student}, "401": {description: Unauthorized}}
+  /api/admin/reports:
+    get:
+      summary: Administrative reports
+      security: [{bearerAuth: []}]
+      responses: {"200": {description: Reports}, "403": {description: Forbidden}}
+  /api/account:
+    get:
+      summary: Current account
+      security: [{bearerAuth: []}]
+      responses: {"200": {description: Account}}
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
