@@ -65,3 +65,4 @@ The lab deliberately contains insecure access control examples for practice:
 - BOLA/BFLA outputs are heuristic leads, not proof. Validate using separate accounts, known ownership, and a documented role policy.
 - Complex `$ref` resolution, OAuth, cookies, API keys, mTLS, request-body generation, pagination and deep response comparison are not implemented.
 - This is an educational starter, not a substitute for a professional security assessment.
+# This is the readme file
